@@ -202,7 +202,18 @@ $("file").onchange = async e => {
 };
 for (const [name, map] of [["type", TYPES], ["status", STATUS]]) for (const [v, label] of Object.entries(map)) $("form").elements[name].add(new Option(label, v));
 for (const [label, map] of [["Status", STATUS], ["Type", TYPES]]) { const g = el("optgroup"); g.label = label; for (const [v, t] of Object.entries(map)) g.append(new Option(t, v)); $("show").append(g); }
-addEventListener("hashchange", () => { draw(); scrollTo(0, 0); });
+/* an empty challenge goes away when you leave it; old empty ones go when the page opens */
+function sweep(gone) { const n = book.length; book = book.filter(c => !(isBlank(c) && gone(c))); if (book.length < n) write(); }
+addEventListener("hashchange", e => { const left = new URL(e.oldURL).hash.slice(1), here = location.hash.slice(1); if (left !== here) sweep(c => c.id === left); draw(); scrollTo(0, 0); });
+
+/* ---------- light or dark: follows the computer until you choose ---------- */
+const darkNow = matchMedia("(prefers-color-scheme: dark)"), isDark = () => (document.documentElement.dataset.theme || (darkNow.matches ? "dark" : "light")) === "dark";
+function drawTheme() {
+  const dark = isDark(), label = dark ? "Switch to light" : "Switch to dark"; $("theme").title = label; $("theme").setAttribute("aria-label", label);
+  $("theme").replaceChildren(svg("0 0 24 24", dark ? "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" : "M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"));
+}
+$("theme").onclick = () => { const t = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("ctf-notebook-theme", t); } catch {} drawTheme(); };
+darkNow.addEventListener("change", drawTheme);
 /* another tab changed the notes: pick them up, unless the person is typing here */
 addEventListener("storage", e => { if (e.key === KEY || e.key === null) { read(); if (!$("page").contains(document.activeElement)) draw(); else { drawTally(); drawList(); } } });
-read(); draw();
+read(); sweep(c => c.id !== location.hash.slice(1) && Date.now() - c.edited > 36e5); draw(); drawTheme();

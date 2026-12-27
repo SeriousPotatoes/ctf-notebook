@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Keep track of the hacking practice challenges you work on: what you tried, the hints you used, and what you learned.">
+<title>CTF Notebook</title>
+<meta property="og:title" content="CTF Notebook">
+<meta property="og:description" content="Track the hacking practice challenges you work on, and turn your notes into write-ups.">
+<meta property="og:image" content="https://seriouspotatoes.github.io/ctf-notebook/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dfe9d9'/%3E%3Cpath d='M8 7v18M13 7v18M18 7v18M23 7v18M4 22 28 10' stroke='%232440b8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1><a href="#">CTF Notebook</a></h1>
+  <button type="button" id="new" class="pen">New challenge</button>
+</header>
+<p id="problem" class="problem" role="alert" hidden></p>
+<main>
+  <section id="shelf" aria-label="Your challenges">
+    <dl id="tally" class="tally"></dl>
+    <div class="find">
+      <label class="sr" for="search">Search your challenges</label>
+      <input id="search" type="search" placeholder="Search">
+      <label class="sr" for="show">Show</label>
+      <select id="show"><option value="">All</option></select>
+    </div>
+    <ul id="list" class="list"></ul>
+    <p id="none" class="quiet" hidden></p>
+    <footer class="backup">
+      <p class="quiet">Your notes stay in this browser and aren't sent anywhere. Clearing your browser data erases them, so save a backup now and then.</p>
+      <button type="button" id="save">Save a backup</button>
+      <button type="button" id="load">Open a backup</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </footer>
+  </section>
+  <section id="page" aria-label="Challenge" hidden>
+    <a class="back" href="#">All challenges</a>
+    <form id="form" autocomplete="off">
+      <label class="title"><span class="sr">Challenge name</span><input name="title" maxlength="120" placeholder="Name of the challenge"></label>
+      <div class="facts">
+        <label>From<input name="site" maxlength="80" placeholder="picoCTF"></label>
+        <label>Type<select name="type"></select></label>
+        <label>Status<select name="status"></select></label>
+        <label class="wide">Is this a live competition?<select name="event"></select></label>
+      </div>
+      <label>The challenge<textarea name="text" rows="5" maxlength="20000" spellcheck="false" class="code" placeholder="Paste the description, code or text you were given"></textarea></label>
+    </form>
+    <h2 id="logh">What happened</h2>
+    <ol id="log" class="log" aria-labelledby="logh"></ol>
+    <form id="add" class="add">
+      <fieldset><legend class="sr">What kind of note</legend>
+        <label><input type="radio" name="kind" value="no" checked><span>Didn't work</span></label>
+        <label><input type="radio" name="kind" value="yes"><span>Worked</span></label>
+        <label><input type="radio" name="kind" value="hint"><span>Got a hint</span></label>
+      </fieldset>
+      <label class="sr" for="note">Note</label>
+      <textarea id="note" rows="2" maxlength="2000" placeholder="I tried base64 and got gibberish"></textarea>
+      <button type="submit">Add note</button>
+    </form>
+    <form id="more" autocomplete="off">
+      <label>Where I'm stuck right now<textarea name="stuck" rows="2" maxlength="2000" placeholder="I think there's a key, but I can't find it"></textarea></label>
+      <div id="after" class="after" hidden>
+        <h2>You solved it. Write it down while it's fresh</h2>
+        <label>Why did it work?<textarea name="why" rows="2" maxlength="4000"></textarea></label>
+        <label>What clue gives this type away next time?<textarea name="clue" rows="2" maxlength="4000"></textarea></label>
+      </div>
+    </form>
+    <div class="acts">
+      <button type="button" id="ask" class="pen">Copy for CTF Hint Coach</button>
+      <button type="button" id="write">Make a write-up</button>
+      <button type="button" id="del" class="red">Delete</button>
+    </div>
+    <p id="asknote" class="quiet" hidden></p>
+  </section>
+</main>
+<dialog id="out" aria-labelledby="outh">
+  <form method="dialog"><h2 id="outh"></h2><button class="x" aria-label="Close">Close</button></form>
+  <p id="outnote"></p>
+  <label id="hidewrap" class="check" hidden><input type="checkbox" id="hide" checked> Hide anything in my notes that looks like a flag</label>
+  <label class="sr" for="outtext">Text to copy</label>
+  <textarea id="outtext" class="code" rows="14" spellcheck="false"></textarea>
+  <div class="acts"><button type="button" id="copy" class="pen">Copy</button><button type="button" id="down" hidden>Download</button></div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden><span></span><button type="button" hidden>Undo</button></div>
+<noscript><p class="problem">CTF Notebook needs JavaScript turned on.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>

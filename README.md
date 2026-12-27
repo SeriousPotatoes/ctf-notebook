@@ -4,7 +4,7 @@ Keep track of the hacking practice challenges you work on, and turn your notes i
 
 **[Open the notebook →](https://seriouspotatoes.github.io/ctf-notebook/)**
 
-![The notebook, with solved challenges counted in tally marks and a crypto challenge open](preview.png)
+![The notebook: a list of challenges, with solves by type and by site counted in tally marks](preview.png)
 
 ## What it does
 

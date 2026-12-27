@@ -21,24 +21,43 @@
 <p id="problem" class="problem" role="alert" hidden></p>
 <main>
   <section id="shelf" aria-label="Your challenges">
-    <div id="tally" class="tally">
+    <div id="intro" class="intro" hidden>
+      <h2>Keep track of every challenge you try</h2>
+      <ol class="steps">
+        <li><b>Add a challenge</b> from picoCTF, TryHackMe or any other site.</li>
+        <li><b>Note what you try,</b> even when it doesn't work.</li>
+        <li><b>Stuck?</b> Copy it all for <a href="https://github.com/SeriousPotatoes/ctf-hint-coach" rel="noopener">CTF Hint Coach</a> and get one small hint. <b>Solved?</b> Your notes become a write-up.</li>
+      </ol>
+      <button type="button" id="first" class="pen">Add your first challenge</button>
+    </div>
+    <div id="col" class="col">
+      <div class="find">
+        <label class="sr" for="search">Search your challenges</label>
+        <input id="search" type="search" placeholder="Search">
+        <label class="sr" for="where">Site</label>
+        <select id="where"></select>
+        <label class="sr" for="show">Status or type</label>
+        <select id="show"><option value="">Everything</option></select>
+      </div>
+      <ul id="list" class="list"></ul>
+      <p id="none" class="quiet" hidden>Nothing matches that.</p>
+    </div>
+    <aside id="tally" class="tally" aria-label="Solved so far">
       <section aria-labelledby="byt"><h2 id="byt">Solved by type</h2><dl id="types"></dl></section>
       <section aria-labelledby="bys"><h2 id="bys">Solved by site</h2><dl id="sites"></dl></section>
-    </div>
-    <div class="find">
-      <label class="sr" for="search">Search your challenges</label>
-      <input id="search" type="search" placeholder="Search">
-      <label class="sr" for="where">Site</label>
-      <select id="where"></select>
-      <label class="sr" for="show">Status or type</label>
-      <select id="show"><option value="">Everything</option></select>
-    </div>
-    <ul id="list" class="list"></ul>
-    <p id="none" class="quiet" hidden></p>
-    <footer class="backup">
+    </aside>
+    <footer class="foot">
+      <details id="how">
+        <summary>How this works</summary>
+        <ol class="steps">
+          <li><b>Add a challenge</b> from picoCTF, TryHackMe or any other site.</li>
+          <li><b>Note what you try,</b> even when it doesn't work.</li>
+          <li><b>Stuck?</b> Copy it all for <a href="https://github.com/SeriousPotatoes/ctf-hint-coach" rel="noopener">CTF Hint Coach</a> and get one small hint. <b>Solved?</b> Your notes become a write-up.</li>
+        </ol>
+      </details>
       <p class="quiet">Your notes stay in this browser and aren't sent anywhere. Clearing your browser data erases them, so save a backup now and then.</p>
-      <button type="button" id="save">Save a backup</button>
-      <button type="button" id="load">Open a backup</button>
+      <button type="button" id="save" class="plain">Save a backup</button>
+      <button type="button" id="load" class="plain">Open a backup</button>
       <input type="file" id="file" accept=".json,application/json" hidden>
     </footer>
   </section>
@@ -51,11 +70,14 @@
         <label>Site<input name="site" maxlength="80" placeholder="picoCTF" list="known"></label>
         <label>Type<select name="type"></select></label>
         <label>Status<select name="status"></select></label>
-        <label class="wide">Is this a live competition?<select name="event"></select></label>
       </div>
       <label>The challenge<textarea name="text" rows="5" maxlength="20000" spellcheck="false" class="code" placeholder="Paste the description, code or text you were given"></textarea></label>
+      <div class="live">
+        <label class="check"><input type="checkbox" id="live"> This is a live competition</label>
+        <label class="check" id="okwrap" hidden><input type="checkbox" id="ok"> The rules clearly allow AI</label>
+      </div>
     </form>
-    <h2 id="logh">What happened</h2>
+    <h2 id="logh">What you tried</h2>
     <ol id="log" class="log" aria-labelledby="logh"></ol>
     <form id="add" class="add">
       <fieldset><legend class="sr">What kind of note</legend>
@@ -63,9 +85,11 @@
         <label><input type="radio" name="kind" value="yes"><span>Worked</span></label>
         <label><input type="radio" name="kind" value="hint"><span>Got a hint</span></label>
       </fieldset>
-      <label class="sr" for="note">Note</label>
-      <textarea id="note" rows="2" maxlength="2000" placeholder="I tried base64 and got gibberish"></textarea>
-      <button type="submit">Add note</button>
+      <div class="noterow">
+        <label class="sr" for="note">Note</label>
+        <textarea id="note" rows="1" maxlength="2000" placeholder="I tried base64 and got gibberish"></textarea>
+        <button type="submit">Add note</button>
+      </div>
     </form>
     <form id="more" autocomplete="off">
       <label>Where I'm stuck right now<textarea name="stuck" rows="2" maxlength="2000" placeholder="I think there's a key, but I can't find it"></textarea></label>
@@ -79,9 +103,9 @@
       <button type="button" id="ask" class="pen">Copy for CTF Hint Coach</button>
       <button type="button" id="solved">I solved it</button>
       <button type="button" id="write">Make a write-up</button>
-      <button type="button" id="del" class="red">Delete</button>
     </div>
     <p id="asknote" class="quiet" hidden></p>
+    <button type="button" id="del" class="plain red">Delete this challenge</button>
   </section>
 </main>
 <dialog id="out" aria-labelledby="outh">

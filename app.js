@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const KEY = "ctf-notebook-v1";
 const TYPES = { crypto: "Crypto", web: "Web", forensics: "Forensics", reversing: "Reversing", pwn: "Binary exploitation", osint: "OSINT", general: "General skills", other: "Other" };
 const STATUS = { working: "Working", stuck: "Stuck", aside: "Set aside", solved: "Solved" };
-const EVENTS = { practice: "No, it's practice", allowed: "Yes, and the rules clearly allow AI", live: "Yes, and AI isn't allowed or I'm not sure" };
+const EVENTS = { practice: 1, allowed: 1, live: 1 };
 const KINDS = { no: "Didn't work", yes: "Worked", hint: "Hint" };
 const ICONS = { no: "M4 4 16 16M16 4 4 16", yes: "M3 11 8 16 17 4", hint: "M10 3v9M10 17v.1" };
 const LIMIT = { title: 120, site: 80, text: 20000, stuck: 2000, why: 4000, clue: 4000, draft: 2000 };
@@ -91,12 +91,11 @@ function drawList() {
     li.append(a); return li;
   }));
   $("none").hidden = hits.length > 0;
-  $("none").textContent = book.length ? "Nothing matches that." : "Nothing here yet. Add the challenge you're working on, and keep track of what you try.";
-  document.querySelector(".find").hidden = !book.length; $("save").hidden = !book.length;
+  $("col").hidden = $("save").hidden = $("how").hidden = !book.length; $("intro").hidden = book.length > 0;
 }
 function drawLog(c) {
   $("log").replaceChildren(...c.log.map((e, i) => {
-    const li = el("li", undefined, e.kind), p = el("p"), b = el("button", "Remove"); b.type = "button";
+    const li = el("li", undefined, e.kind), p = el("p"), b = el("button", undefined, "plain"); b.type = "button"; b.append(svg("0 0 20 20", "M6 6 14 14M14 6 6 14")); b.title = "Remove";
     p.append(el("span", KINDS[e.kind] + ": ", "sr"), e.text); b.setAttribute("aria-label", "Remove note: " + e.text.slice(0, 60));
     b.onclick = () => {
       /* look it up again: another tab may have reloaded the notes since this was drawn */
@@ -108,7 +107,7 @@ function drawLog(c) {
   }));
 }
 function drawExtras(c) {
-  const live = c.event === "live";
+  const live = c.event === "live"; $("live").checked = c.event !== "practice"; $("ok").checked = c.event === "allowed"; $("okwrap").hidden = c.event === "practice";
   $("after").hidden = c.status !== "solved"; $("ask").disabled = live; $("ask").hidden = $("solved").hidden = c.status === "solved";
   $("asknote").hidden = !live || c.status === "solved"; $("asknote").textContent = "Many competitions ban AI, even for hints. Check the rules first. You can keep taking notes here.";
 }
@@ -187,6 +186,8 @@ $("note").addEventListener("input", () => { const c = current(); if (c) { c.draf
 $("solved").onclick = () => { const c = current(); if (!c) return; addNote(c); c.status = "solved"; touch(c); $("form").elements.status.value = "solved"; drawExtras(c); $("more").elements.why.focus(); };
 $("note").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("add").requestSubmit(); });
 $("del").onclick = () => { const c = current(); if (!c) return; book = book.filter(x => x !== c); write(); location.hash = ""; draw(); toast("Challenge deleted.", () => { book.push(c); write(); location.hash = c.id; draw(); }); };
+$("live").onchange = $("ok").onchange = () => { const c = current(); if (!c) return; c.event = !$("live").checked ? "practice" : $("ok").checked && c.event !== "practice" ? "allowed" : "live"; touch(c); drawExtras(c); };
+$("first").onclick = () => $("new").click();
 $("search").oninput = $("show").onchange = $("where").onchange = drawList;
 $("save").onclick = () => download("ctf-notebook-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify({ version: 1, challenges: book }, null, 1), "application/json");
 $("load").onclick = () => $("file").click();
@@ -199,7 +200,7 @@ $("file").onchange = async e => {
     book = [...mine.values()]; damaged = false; write(); draw(); toast(n ? "Added " + count(n, "challenge") + " from the backup." : "You already have everything in that backup.");
   } catch { toast("That file isn't a CTF Notebook backup."); }
 };
-for (const [name, map] of [["type", TYPES], ["status", STATUS], ["event", EVENTS]]) for (const [v, label] of Object.entries(map)) $("form").elements[name].add(new Option(label, v));
+for (const [name, map] of [["type", TYPES], ["status", STATUS]]) for (const [v, label] of Object.entries(map)) $("form").elements[name].add(new Option(label, v));
 for (const [label, map] of [["Status", STATUS], ["Type", TYPES]]) { const g = el("optgroup"); g.label = label; for (const [v, t] of Object.entries(map)) g.append(new Option(t, v)); $("show").append(g); }
 addEventListener("hashchange", () => { draw(); scrollTo(0, 0); });
 /* another tab changed the notes: pick them up, unless the person is typing here */

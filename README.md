@@ -1,10 +1,21 @@
 # CTF Notebook
 
-Keep track of the hacking practice challenges you work on, and turn your notes into write-ups.
+**Stop going in circles on hacking puzzles.** Write down what you try, get unstuck, and turn your notes into a write-up.
 
-**[Open the notebook →](https://seriouspotatoes.github.io/ctf-notebook/)**
+**[Open the notebook →](https://seriouspotatoes.github.io/ctf-notebook/)** It's free, with nothing to install and no account.
 
 ![The notebook: a list of challenges, with solves by type and by site counted in tally marks](preview.png)
+
+## How it helps
+
+A **CTF** ("capture the flag") is a hacking puzzle where you find a secret piece of text called a **flag**. You'll try a lot of things that don't work, and it's easy to forget them.
+
+1. **Add a challenge.** Click **New challenge** and paste in the puzzle.
+2. **Write down each thing you try.** Mark it "Didn't work", "Worked" or "Got a hint".
+3. **Stuck?** Click **Copy for CTF Hint Coach**, then **Copy**, and paste it into Claude. [CTF Hint Coach](https://github.com/SeriousPotatoes/ctf-hint-coach) is a free add-on that gives you one small hint, not the answer.
+4. **Solved it?** Click **I solved it**, then **Make a write-up**. A write-up explains how you did it, and it's good proof of what you can do.
+
+New to CTFs? The **[beginner guide](https://github.com/SeriousPotatoes/ctf-hint-coach/blob/main/docs/GUIDE.md)** has a first challenge to try and explains the words.
 
 ## What it does
 

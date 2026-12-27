@@ -4,6 +4,8 @@
 
 **[Open the notebook →](https://seriouspotatoes.github.io/ctf-notebook/)** It's free, with nothing to install and no account.
 
+**[How to use it, step by step →](https://seriouspotatoes.github.io/ctf-notebook/guide.html)**
+
 ![The notebook: a list of challenges, with solves by type and by site counted in tally marks](preview.png)
 
 ## How it helps
@@ -15,7 +17,7 @@ A **CTF** ("capture the flag") is a hacking puzzle where you find a secret piece
 3. **Stuck?** Click **Copy for CTF Hint Coach**, then **Copy**, and paste it into Claude. [CTF Hint Coach](https://github.com/SeriousPotatoes/ctf-hint-coach) is a free add-on that gives you one small hint, not the answer.
 4. **Solved it?** Click **I solved it**, then **Make a write-up**. A write-up explains how you did it, and it's good proof of what you can do.
 
-New to CTFs? The **[beginner guide](https://github.com/SeriousPotatoes/ctf-hint-coach/blob/main/docs/GUIDE.md)** has a first challenge to try and explains the words.
+New to CTFs? The **[beginner guide](https://github.com/SeriousPotatoes/ctf-hint-coach/blob/main/docs/GUIDE.md)** explains the words. Or [open the practice challenge](https://seriouspotatoes.github.io/ctf-notebook/#practice) and jump in.
 
 ## What it does
 

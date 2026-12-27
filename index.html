@@ -11,12 +11,13 @@
 <meta property="og:image" content="https://seriouspotatoes.github.io/ctf-notebook/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dfe9d9'/%3E%3Cpath d='M8 7v18M13 7v18M18 7v18M23 7v18M4 22 28 10' stroke='%232440b8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<script src="theme.js?v=52d9a4f3"></script>
-<link rel="stylesheet" href="style.css?v=52d9a4f3">
+<script src="theme.js?v=a9f58145"></script>
+<link rel="stylesheet" href="style.css?v=a9f58145">
 </head>
 <body>
 <header class="top">
   <h1><a href="#">CTF Notebook</a></h1>
+  <a class="help" href="guide.html">How to use it</a>
   <button type="button" id="theme" class="icon"></button>
   <button type="button" id="new" class="pen">New challenge</button>
 </header>
@@ -32,7 +33,8 @@
         <li><b>Stuck?</b> Copy it all into Claude, and <a href="https://github.com/SeriousPotatoes/ctf-hint-coach" rel="noopener">CTF Hint Coach</a> gives you one small hint. <b>Solved?</b> Your notes become a write-up.</li>
       </ol>
       <button type="button" id="first" class="pen">Add your first challenge</button>
-      <p>New to this? The <a href="https://github.com/SeriousPotatoes/ctf-hint-coach/blob/main/docs/GUIDE.md" rel="noopener">beginner guide</a> has a first challenge to try.</p>
+      <button type="button" id="try">Try a practice challenge</button>
+      <p>New to this? See <a href="guide.html">how to use it</a>, step by step.</p>
     </div>
     <div id="col" class="col">
       <div class="find">
@@ -58,7 +60,7 @@
           <li><b>Write down what you try,</b> even when it doesn't work.</li>
           <li><b>Stuck?</b> Copy it all into Claude, and <a href="https://github.com/SeriousPotatoes/ctf-hint-coach" rel="noopener">CTF Hint Coach</a> gives you one small hint. <b>Solved?</b> Your notes become a write-up.</li>
         </ol>
-        <p>The <a href="https://github.com/SeriousPotatoes/ctf-hint-coach/blob/main/docs/GUIDE.md" rel="noopener">beginner guide</a> has a first challenge to try and explains the words.</p>
+        <p><a href="guide.html">See it step by step, with pictures</a></p>
       </details>
       <p class="quiet">Your notes stay in this browser and aren't sent anywhere. Clearing your browser data erases them, so save a backup now and then.</p>
       <button type="button" id="save" class="plain">Save a backup</button>
@@ -123,6 +125,6 @@
 </dialog>
 <div id="toast" class="toast" role="status" hidden><span></span><button type="button" hidden>Undo</button></div>
 <noscript><p class="problem">CTF Notebook needs JavaScript turned on.</p></noscript>
-<script src="app.js?v=52d9a4f3"></script>
+<script src="app.js?v=a9f58145"></script>
 </body>
 </html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Keep track of the hacking practice challenges you work on: what you tried, the hints you used, and what you learned.">
+<title>How to use CTF Notebook</title>
+<meta property="og:title" content="How to use CTF Notebook">
+<meta property="og:description" content="Track the hacking practice challenges you work on, and turn your notes into write-ups.">
+<meta property="og:image" content="https://seriouspotatoes.github.io/ctf-notebook/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dfe9d9'/%3E%3Cpath d='M8 7v18M13 7v18M18 7v18M23 7v18M4 22 28 10' stroke='%232440b8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="theme.js?v=a9f58145"></script>
+<link rel="stylesheet" href="style.css?v=a9f58145">
+</head>
+<body>
+<header class="top">
+  <h1><a href="./">CTF Notebook</a></h1>
+  <a class="help" href="./">Back to my notebook</a>
+</header>
+<main class="guide">
+  <h2>How to use it</h2>
+  <p class="lead">CTF challenges are hacking puzzles with a hidden answer, called a flag. The <b>notebook</b> remembers what you tried. The <b>hint coach</b> helps when you're stuck. You can use the notebook without the coach.</p>
+
+  <h3>1. Write down a challenge</h3>
+  <ol class="steps">
+    <li>Click <b>New challenge</b> and give it a name. No challenge yet? <a href="./#practice">Open the practice one</a>.</li>
+    <li>Paste the puzzle into <b>The challenge</b>.</li>
+    <li>Try something, even a wild guess. Pick <b>Didn't work</b> or <b>Worked</b>, type what you did, and click <b>Add note</b>.</li>
+  </ol>
+  <img src="guide-1.png" width="640" height="633" alt="The practice challenge in the notebook. One note with a red cross says: Reading the whole thing backwards. Still gibberish">
+  <p class="quiet">It saves as you type. There's no save button.</p>
+
+  <h3>2. Set up the hint coach</h3>
+  <p>You only do this once. You need a <a href="https://claude.ai" rel="noopener">Claude</a> account. The free plan works, and Anthropic's terms say you must be at least 18. Use a computer for this part.</p>
+  <ol class="steps">
+    <li><a href="https://github.com/SeriousPotatoes/ctf-hint-coach/raw/main/dist/ctf-hint-coach.zip" rel="noopener">Download the coach</a>. It's a ZIP file. Don't open or unzip it.</li>
+    <li>In Claude, open <b>Settings</b>, then <b>Capabilities</b>. Turn on <b>Code execution and file creation</b>. It may be called <b>Create and edit files</b>.</li>
+    <li>In the sidebar, click <b>Plugins</b>, then <b>Add</b>, then <b>Upload plugin</b>, and choose the ZIP. If you see <b>Customize</b> instead, click it, then <b>Skills</b>, <b>+</b>, <b>Create skill</b>, <b>Upload a skill</b>.</li>
+    <li>Check that <b>ctf-hint-coach</b> is switched on.</li>
+  </ol>
+
+  <h3>3. Get a hint</h3>
+  <ol class="steps">
+    <li>In your challenge, write <b>Where I'm stuck right now</b>.</li>
+    <li>Click <b>Copy for CTF Hint Coach</b>, then <b>Copy</b>.</li>
+    <li>Paste it into a <b>new</b> Claude chat and send it.</li>
+    <li>Reply with your best guess. Type <b>hint</b> if you need a bigger one.</li>
+    <li>Back in the notebook, save the hint as a <b>Got a hint</b> note.</li>
+  </ol>
+  <img src="guide-2.png" width="640" height="519" alt="The message the notebook makes for the coach, with the challenge, what was tried and where the person is stuck, above a Copy button">
+
+  <h3>4. When you solve it</h3>
+  <ol class="steps">
+    <li>Click <b>I solved it</b> and write why it worked.</li>
+    <li>Click <b>Make a write-up</b>. Your notes become a first draft.</li>
+    <li>Fill in the parts in [brackets]. Before you post it, check that the site allows write-ups and that the flag isn't in it.</li>
+  </ol>
+
+  <h3>If something goes wrong</h3>
+  <dl class="fix">
+    <dt>Claude gives a normal answer and no hint</dt><dd>Check that the coach is switched on, start a new chat, and paste the challenge first.</dd>
+    <dt>The copy button is off</dt><dd>You ticked <b>This is a live competition</b>. Many competitions ban AI. Tick the second box only if the rules clearly allow it.</dd>
+    <dt>My notes are gone</dt><dd>They live in one browser on one device, and clearing browser data erases them. Click <b>Save a backup</b> at the bottom of your list now and then. <b>Open a backup</b> brings them back.</dd>
+  </dl>
+  <p>Want more practice, or a list of what the words mean? Read the <a href="https://github.com/SeriousPotatoes/ctf-hint-coach/blob/main/docs/GUIDE.md" rel="noopener">beginner guide on GitHub</a>.</p>
+  <p class="quiet">Only practice on challenges made for it. Never try this on a real website, account or device without the owner's permission.</p>
+</main>
+</body>
+</html>

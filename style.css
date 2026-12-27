@@ -9,6 +9,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Avenir Nex
 .top{display:flex;align-items:center;gap:8px;padding-top:20px;padding-bottom:20px}
 h1,.top button{white-space:nowrap}
 .top h1{margin-right:auto}
+.help{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--soft);font-size:15px;white-space:nowrap}
+.help:hover{color:var(--ink)}
 .icon{display:grid;place-items:center;width:44px;padding:0;border-color:transparent;color:var(--soft)}
 .icon:hover{border-color:var(--edge);color:var(--ink)}
 .icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -62,6 +64,16 @@ main{padding-top:20px;padding-bottom:72px}
 .foot{grid-column:1/-1;max-width:640px;margin-top:48px}
 .foot .steps{margin:12px 0 0}summary{cursor:pointer;min-height:32px;color:var(--soft)}
 
+#try{margin-left:8px}
+
+/* the instructions page */
+.guide{max-width:728px}
+.guide h2{font-size:32px;line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
+.guide h3{font-size:21px;margin:44px 0 12px}
+.guide .steps{margin-bottom:20px}
+.guide img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:12px}
+.fix{margin:0 0 32px}.fix dt{font-weight:600;margin-top:16px}.fix dd{margin:0}
+
 /* one open challenge */
 main.open{display:grid;grid-template-columns:288px minmax(0,1fr);gap:32px;align-items:start}
 .open .tally,.open .foot{display:none}
@@ -99,7 +111,7 @@ dialog form{display:flex;justify-content:space-between;align-items:center;gap:12
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border-radius:8px;background:var(--ink);color:var(--sheet)}
 .toast span{padding:8px 8px 8px 0}.toast button{border-color:currentColor}
 @media (max-width:820px){
-.top,main{padding-left:16px;padding-right:16px}main{padding-top:4px}.top h1{font-size:19px}
+.top,main{padding-left:16px;padding-right:16px}main{padding-top:4px}.top h1{font-size:19px}body:has(#new) .help{display:none}#try{margin:8px 0 0}
 .alone #shelf{display:block}main.open{display:block}main.open #shelf{display:none}
 .find{grid-template-columns:repeat(2,minmax(0,1fr))}.find input{grid-column:1/-1}
 .tally{margin-top:36px}.intro{padding:16px 0 32px}.intro h2{font-size:27px}

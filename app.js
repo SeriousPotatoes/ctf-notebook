@@ -188,6 +188,13 @@ $("note").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey
 $("del").onclick = () => { const c = current(); if (!c) return; book = book.filter(x => x !== c); write(); location.hash = ""; draw(); toast("Challenge deleted.", () => { book.push(c); write(); location.hash = c.id; draw(); }); };
 $("live").onchange = $("ok").onchange = () => { const c = current(); if (!c) return; c.event = !$("live").checked ? "practice" : $("ok").checked && c.event !== "practice" ? "allowed" : "live"; touch(c); drawExtras(c); };
 $("first").onclick = () => $("new").click();
+/* the made-up challenge from the instructions, also opened by a link to #practice */
+function practice() {
+  let c = book.find(c => c.title === "Mirror, Mirror");
+  if (!c) { c = clean({ id: newId(), title: "Mirror, Mirror", site: "Practice", type: "crypto", text: "The alphabet looked in the mirror and saw itself backwards.\n\n756f7a747b6773765f6e7269696c695f647a685f6773765f7076627d" }); book.push(c); write(); }
+  history.replaceState(null, "", "#" + c.id); draw(); scrollTo(0, 0);
+}
+$("try").onclick = () => { location.hash = "practice"; };
 $("search").oninput = $("show").onchange = $("where").onchange = drawList;
 $("save").onclick = () => download("ctf-notebook-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify({ version: 1, challenges: book }, null, 1), "application/json");
 $("load").onclick = () => $("file").click();
@@ -204,7 +211,7 @@ for (const [name, map] of [["type", TYPES], ["status", STATUS]]) for (const [v, 
 for (const [label, map] of [["Status", STATUS], ["Type", TYPES]]) { const g = el("optgroup"); g.label = label; for (const [v, t] of Object.entries(map)) g.append(new Option(t, v)); $("show").append(g); }
 /* an empty challenge goes away when you leave it; old empty ones go when the page opens */
 function sweep(gone) { const n = book.length; book = book.filter(c => !(isBlank(c) && gone(c))); if (book.length < n) write(); }
-addEventListener("hashchange", e => { const left = new URL(e.oldURL).hash.slice(1), here = location.hash.slice(1); if (left !== here) sweep(c => c.id === left); draw(); scrollTo(0, 0); });
+addEventListener("hashchange", e => { const left = new URL(e.oldURL).hash.slice(1), here = location.hash.slice(1); if (left !== here) sweep(c => c.id === left); if (here === "practice") return practice(); draw(); scrollTo(0, 0); });
 
 /* ---------- light or dark: follows the computer until you choose ---------- */
 const darkNow = matchMedia("(prefers-color-scheme: dark)"), isDark = () => (document.documentElement.dataset.theme || (darkNow.matches ? "dark" : "light")) === "dark";
@@ -216,4 +223,4 @@ $("theme").onclick = () => { const t = isDark() ? "light" : "dark"; document.doc
 darkNow.addEventListener("change", drawTheme);
 /* another tab changed the notes: pick them up, unless the person is typing here */
 addEventListener("storage", e => { if (e.key === KEY || e.key === null) { read(); if (!$("page").contains(document.activeElement)) draw(); else { drawTally(); drawList(); } } });
-read(); sweep(c => c.id !== location.hash.slice(1) && Date.now() - c.edited > 36e5); draw(); drawTheme();
+read(); sweep(c => c.id !== location.hash.slice(1) && Date.now() - c.edited > 36e5); drawTheme(); if (location.hash === "#practice") practice(); else draw();

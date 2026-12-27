@@ -21,12 +21,17 @@
 <p id="problem" class="problem" role="alert" hidden></p>
 <main>
   <section id="shelf" aria-label="Your challenges">
-    <dl id="tally" class="tally"></dl>
+    <div id="tally" class="tally">
+      <section aria-labelledby="byt"><h2 id="byt">Solved by type</h2><dl id="types"></dl></section>
+      <section aria-labelledby="bys"><h2 id="bys">Solved by site</h2><dl id="sites"></dl></section>
+    </div>
     <div class="find">
       <label class="sr" for="search">Search your challenges</label>
       <input id="search" type="search" placeholder="Search">
-      <label class="sr" for="show">Show</label>
-      <select id="show"><option value="">All</option></select>
+      <label class="sr" for="where">Site</label>
+      <select id="where"></select>
+      <label class="sr" for="show">Status or type</label>
+      <select id="show"><option value="">Everything</option></select>
     </div>
     <ul id="list" class="list"></ul>
     <p id="none" class="quiet" hidden></p>
@@ -39,10 +44,11 @@
   </section>
   <section id="page" aria-label="Challenge" hidden>
     <a class="back" href="#">All challenges</a>
+    <datalist id="known"></datalist>
     <form id="form" autocomplete="off">
       <label class="title"><span class="sr">Challenge name</span><input name="title" maxlength="120" placeholder="Name of the challenge"></label>
       <div class="facts">
-        <label>From<input name="site" maxlength="80" placeholder="picoCTF"></label>
+        <label>Site<input name="site" maxlength="80" placeholder="picoCTF" list="known"></label>
         <label>Type<select name="type"></select></label>
         <label>Status<select name="status"></select></label>
         <label class="wide">Is this a live competition?<select name="event"></select></label>
@@ -71,6 +77,7 @@
     </form>
     <div class="acts">
       <button type="button" id="ask" class="pen">Copy for CTF Hint Coach</button>
+      <button type="button" id="solved">I solved it</button>
       <button type="button" id="write">Make a write-up</button>
       <button type="button" id="del" class="red">Delete</button>
     </div>

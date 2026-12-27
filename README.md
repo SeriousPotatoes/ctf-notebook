@@ -11,8 +11,11 @@ Keep track of the hacking practice challenges you work on, and turn your notes i
 - **Remembers what you tried:** what worked, what didn't, and every hint you used
 - **Drafts your write-up** from your notes, and marks the parts you still need to fill in
 - **Hides flags** in your notes when it makes a write-up, so you don't post one by accident
-- **Counts what you've solved** by type, in tally marks
+- **Works for any site:** picoCTF, TryHackMe, Hack The Box, a school CTF. Filter by site, and "picoctf" and "Pico CTF" count as the same place
+- **Counts what you've solved** by type and by site, in tally marks
 - **Asks for help the right way:** one button copies the challenge and everything you tried into a message for [CTF Hint Coach](https://github.com/SeriousPotatoes/ctf-hint-coach), a Claude Skill that gives hints and not answers
+
+You add challenges yourself. It doesn't connect to your accounts on those sites or import your solves.
 
 In a live competition, that button stays off unless you say the rules clearly allow AI.
 

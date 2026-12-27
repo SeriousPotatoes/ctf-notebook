@@ -6,7 +6,22 @@ const STATUS = { working: "Working", stuck: "Stuck", aside: "Set aside", solved:
 const EVENTS = { practice: "No, it's practice", allowed: "Yes, and the rules clearly allow AI", live: "Yes, and AI isn't allowed or I'm not sure" };
 const KINDS = { no: "Didn't work", yes: "Worked", hint: "Hint" };
 const ICONS = { no: "M4 4 16 16M16 4 4 16", yes: "M3 11 8 16 17 4", hint: "M10 3v9M10 17v.1" };
-const LIMIT = { title: 120, site: 80, text: 20000, stuck: 2000, why: 4000, clue: 4000 };
+const LIMIT = { title: 120, site: 80, text: 20000, stuck: 2000, why: 4000, clue: 4000, draft: 2000 };
+
+/* ---------- sites: "picoctf", "Pico CTF" and a picoctf.org link are all the same place ---------- */
+const SITES = { picoctf: "picoCTF", tryhackme: "TryHackMe", hackthebox: "Hack The Box", overthewire: "OverTheWire", cryptohack: "CryptoHack", ctflearn: "CTFlearn", rootme: "Root Me", portswigger: "PortSwigger" };
+const SHORT = { pico: "picoctf", picogym: "picoctf", thm: "tryhackme", htb: "hackthebox", otw: "overthewire" };
+function siteKey(name) {
+  const k = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "") || name.trim();
+  return Object.hasOwn(SHORT, k) ? SHORT[k] : Object.keys(SITES).find(s => k.includes(s)) || k;
+}
+/* every site in the notebook, with the name to show: the usual spelling, or the one typed most often */
+function allSites() {
+  const found = new Map();
+  for (const c of book) { const k = siteKey(c.site); if (!k) continue; const s = found.get(k) || { key: k, solved: 0, names: new Map() }; found.set(k, s); if (c.status === "solved") s.solved++; const n = c.site.trim(); s.names.set(n, (s.names.get(n) || 0) + 1); }
+  for (const s of found.values()) s.name = Object.hasOwn(SITES, s.key) ? SITES[s.key] : [...s.names].sort((a, b) => b[1] - a[1])[0][0];
+  return found;
+}
 
 /* ---------- what a challenge looks like; everything loaded or imported passes through here ---------- */
 const str = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
@@ -50,21 +65,29 @@ function tallyMarks(n) {
   for (let left = n; left > 0; left -= 5) { const k = Math.min(left, 5); let d = ""; for (let i = 0; i < Math.min(k, 4); i++) d += `M${4 + i * 7} 3v18`; if (k === 5) d += "M1 18 29 6"; marks.push(svg(`0 0 ${k === 5 ? 30 : k * 7 + 1} 24`, d)); }
   return marks;
 }
+function tallyRows(box, rows) {
+  box.replaceChildren(...rows.filter(r => r[1]).map(([label, n]) => { const row = el("div"), dd = el("dd"); dd.append(...tallyMarks(n), el("span", n + " solved", "sr")); row.append(el("dt", label), dd); return row; }));
+  box.parentElement.hidden = !box.children.length;
+}
 function drawTally() {
-  const box = $("tally"); box.replaceChildren();
-  for (const [k, label] of Object.entries(TYPES)) {
-    const n = book.filter(c => c.type === k && c.status === "solved").length; if (!n) continue;
-    const row = el("div"), dd = el("dd"); dd.append(...tallyMarks(n), el("span", n + " solved", "sr")); row.append(el("dt", label), dd); box.append(row);
-  }
-  box.hidden = !box.children.length;
+  tallyRows($("types"), Object.entries(TYPES).map(([k, label]) => [label, book.filter(c => c.type === k && c.status === "solved").length]));
+  tallyRows($("sites"), [...allSites().values()].sort((a, b) => b.solved - a.solved || a.name.localeCompare(b.name)).map(s => [s.name, s.solved]));
+  $("tally").hidden = !$("types").children.length;
+}
+function drawSites(sites) {
+  const names = [...sites.values()].sort((a, b) => a.name.localeCompare(b.name)), was = $("where").value;
+  $("where").replaceChildren(new Option("All sites", ""), ...names.map(s => new Option(s.name, s.key)));
+  $("where").value = sites.has(was) ? was : ""; $("where").disabled = !names.length;
+  $("known").replaceChildren(...[...new Set([...names.map(s => s.name), ...Object.values(SITES)])].map(n => { const o = el("option"); o.value = n; return o; }));
 }
 function drawList() {
-  const q = $("search").value.trim().toLowerCase(), show = $("show").value, open = current();
-  const hits = book.filter(c => (!show || c.status === show || c.type === show) && (!q || [c.title, c.site, c.text, ...c.log.map(e => e.text)].join("\n").toLowerCase().includes(q))).sort((a, b) => b.edited - a.edited);
+  const sites = allSites(); drawSites(sites);
+  const q = $("search").value.trim().toLowerCase(), show = $("show").value, where = $("where").value, open = current();
+  const hits = book.filter(c => (!where || siteKey(c.site) === where) && (!show || c.status === show || c.type === show) && (!q || [c.title, c.site, c.text, ...c.log.map(e => e.text)].join("\n").toLowerCase().includes(q))).sort((a, b) => b.edited - a.edited);
   $("list").replaceChildren(...hits.map(c => {
     const li = el("li"), a = el("a"), hints = c.log.filter(e => e.kind === "hint").length;
     a.href = "#" + c.id; if (c === open) a.setAttribute("aria-current", "page");
-    a.append(el("b", c.title.trim() || "Untitled"), el("small", [TYPES[c.type], STATUS[c.status], hints ? count(hints, "hint") : ""].filter(Boolean).join(", ")));
+    a.append(el("b", c.title.trim() || "Untitled"), el("small", [siteKey(c.site) && sites.get(siteKey(c.site)).name, TYPES[c.type], STATUS[c.status], hints ? count(hints, "hint") : ""].filter(Boolean).join(", ")));
     li.append(a); return li;
   }));
   $("none").hidden = hits.length > 0;
@@ -86,14 +109,14 @@ function drawLog(c) {
 }
 function drawExtras(c) {
   const live = c.event === "live";
-  $("after").hidden = c.status !== "solved"; $("ask").disabled = live; $("ask").hidden = c.status === "solved";
+  $("after").hidden = c.status !== "solved"; $("ask").disabled = live; $("ask").hidden = $("solved").hidden = c.status === "solved";
   $("asknote").hidden = !live || c.status === "solved"; $("asknote").textContent = "Many competitions ban AI, even for hints. Check the rules first. You can keep taking notes here.";
 }
 const inputs = () => [...$("form").elements, ...$("more").elements].filter(e => e.name);
 function draw() {
   const c = current(); if (!c && location.hash.length > 1) history.replaceState(null, "", location.pathname + location.search);
   document.querySelector("main").className = c ? "open" : "alone"; $("page").hidden = !c;
-  if (c) { for (const i of inputs()) i.value = c[i.name]; $("note").value = ""; drawLog(c); drawExtras(c); }
+  if (c) { for (const i of inputs()) i.value = c[i.name]; $("note").value = c.draft; drawLog(c); drawExtras(c); }
   document.title = (c ? (c.title.trim() || "Untitled") + " | " : "") + "CTF Notebook"; drawTally(); drawList();
 }
 function touch(c) { c.edited = Date.now(); write(); drawTally(); drawList(); }
@@ -127,9 +150,8 @@ function writeUp(c, hide) {
     "## What I learned", mine(c.clue) || gap("what clue gives this type away next time?"),
     hints ? `I used ${count(hints, "hint")} on this one.` : ""].filter(Boolean).join("\n\n") + "\n";
 }
-let making = null;
 function showOut(kind) {
-  const c = current(); if (!c) return; making = kind; const up = kind === "write";
+  const c = current(); if (!c) return; addNote(c); const up = kind === "write";
   $("outh").textContent = up ? "Write-up" : "For CTF Hint Coach"; $("hidewrap").hidden = $("down").hidden = !up;
   $("outnote").textContent = up ? "Fill in anything in [brackets]. Before you post it, check that the site allows write-ups and that the flag isn't in it." : "Paste this into a new Claude chat that has the CTF Hint Coach skill.";
   $("outtext").value = up ? writeUp(c, $("hide").checked) : forCoach(c); if (!$("out").open) $("out").showModal(); $("copy").focus();
@@ -143,18 +165,29 @@ function download(name, text, type) { const a = el("a"); a.href = URL.createObje
 $("down").onclick = () => { const c = current(); download((c.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "write-up") + ".md", $("outtext").value, "text/markdown"); };
 
 /* ---------- buttons and forms ---------- */
-$("new").onclick = () => { const c = clean({ id: newId() }); book.push(c); write(); location.hash = c.id; draw(); $("form").elements.title.focus(); };
+const isBlank = c => !c.log.length && Object.keys(LIMIT).every(k => k === "site" || !c[k].trim());
+$("new").onclick = () => {
+  const where = $("where").value, site = where ? $("where").selectedOptions[0].text : "";
+  let c = book.find(isBlank); if (c) { c.edited = Date.now(); if (site) c.site = site; } else { c = clean({ id: newId(), site }); book.push(c); }
+  $("search").value = $("show").value = ""; write(); location.hash = c.id; draw(); $("form").elements.title.focus();
+};
 for (const f of ["form", "more"]) {
   $(f).addEventListener("input", e => { const c = current(); if (!c || !(e.target.name in c)) return; c[e.target.name] = e.target.value; touch(c); drawExtras(c); if (e.target.name === "title") document.title = (c.title.trim() || "Untitled") + " | CTF Notebook"; });
   $(f).addEventListener("submit", e => e.preventDefault());
 }
 $("add").addEventListener("submit", e => {
-  e.preventDefault(); const c = current(), text = $("note").value.trim(); if (!c || !text) { $("note").focus(); return; }
-  c.log.push({ kind: new FormData(e.target).get("kind"), text, at: Date.now() }); touch(c); drawLog(c); $("note").value = ""; $("note").focus();
+  e.preventDefault(); const c = current(); if (c) addNote(c); $("note").focus();
 });
+/* a note you typed but didn't add is kept, and goes in when you copy or finish */
+function addNote(c) {
+  const text = $("note").value.trim(); if (!text) return;
+  c.log.push({ kind: new FormData($("add")).get("kind"), text, at: Date.now() }); c.draft = ""; $("note").value = ""; touch(c); drawLog(c);
+}
+$("note").addEventListener("input", () => { const c = current(); if (c) { c.draft = $("note").value; write(); } });
+$("solved").onclick = () => { const c = current(); if (!c) return; addNote(c); c.status = "solved"; touch(c); $("form").elements.status.value = "solved"; drawExtras(c); $("more").elements.why.focus(); };
 $("note").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("add").requestSubmit(); });
 $("del").onclick = () => { const c = current(); if (!c) return; book = book.filter(x => x !== c); write(); location.hash = ""; draw(); toast("Challenge deleted.", () => { book.push(c); write(); location.hash = c.id; draw(); }); };
-$("search").oninput = $("show").onchange = drawList;
+$("search").oninput = $("show").onchange = $("where").onchange = drawList;
 $("save").onclick = () => download("ctf-notebook-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify({ version: 1, challenges: book }, null, 1), "application/json");
 $("load").onclick = () => $("file").click();
 $("file").onchange = async e => {
